@@ -1,15 +1,11 @@
 package com.comp301.a07zombie;
-
 import java.util.Random;
 
 public class Survivor implements ISurvivor {
 
   private final Base base;
-
   private volatile boolean running;
-
   private boolean defending;
-
   private final Random rng = new Random();
 
   public Survivor(Base base) {
@@ -21,13 +17,11 @@ public class Survivor implements ISurvivor {
     defending = false;
   }
 
-  // pick task or defend
   protected void performAction() throws InterruptedException {
     if (base.isUnderAttack()) {
       defend();
       return;
     }
-
     int r = rng.nextInt(3);
     if (r == 0) {
       fortify();
@@ -38,14 +32,12 @@ public class Survivor implements ISurvivor {
     }
   }
 
-  // build walls
   protected void fortify() throws InterruptedException {
     System.out.println(Thread.currentThread().getName() + " fortifying the base");
     base.useTool("fortification");
     Thread.sleep(2000);
   }
 
-  // go outside
   protected void scavenge() throws InterruptedException {
     System.out.println(Thread.currentThread().getName() + " scavenging for resources");
     int wait = 1000 * (1 + rng.nextInt(4));
@@ -53,13 +45,11 @@ public class Survivor implements ISurvivor {
     base.addSupplies(2);
   }
 
-  // rest
   protected void rest() throws InterruptedException {
     System.out.println(Thread.currentThread().getName() + " resting");
-    Thread.sleep(12000);
+    Thread.sleep(2000);
   }
 
-  // defend
   protected void defend() throws InterruptedException {
     defending = true;
     System.out.println(Thread.currentThread().getName() + " defending the base");
@@ -67,7 +57,6 @@ public class Survivor implements ISurvivor {
     defending = false;
   }
 
-  // check defense flag
   public boolean isDefending() {
     return defending;
   }
@@ -75,28 +64,16 @@ public class Survivor implements ISurvivor {
   @Override
   public void stop() {
     running = false;
-    Thread.currentThread().interrupt();
   }
 
-
-  // main loop
   @Override
   public void run() {
-    while (running) {
-      try {
+    try {
+      while (running && !Thread.currentThread().isInterrupted()) {
         performAction();
-      } catch (InterruptedException e) {
-        running = false;
-        Thread.currentThread().interrupt();
       }
+    } catch (InterruptedException e) {
+      // exit quietly when interrupted
     }
   }
 }
-
-
-
-
-
-
-
-

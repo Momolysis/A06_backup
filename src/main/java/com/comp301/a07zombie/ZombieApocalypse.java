@@ -1,14 +1,12 @@
 package com.comp301.a07zombie;
 
+// main controller
 public class ZombieApocalypse {
 
   protected static Base base;
-
   protected static Survivor[] survivors;
-
   protected static Thread[] survivorThreads;
 
-  // start sim
   public static void startSimulation(int n) {
     base = new Base();
     survivors = new Survivor[n];
@@ -21,7 +19,6 @@ public class ZombieApocalypse {
     System.out.println("Simulation started with " + n + " survivors");
   }
 
-  // run day-night cycle
   public static void simulateDayNightCycle(int ms, IDayStrategy plan) {
     try {
       plan.execute(base, ms);
@@ -30,15 +27,17 @@ public class ZombieApocalypse {
     }
   }
 
-  // stop all
   public static void endSimulation() {
     System.out.println("Simulation ending...");
     for (Survivor s : survivors) {
       s.stop();
     }
     for (Thread t : survivorThreads) {
+      t.interrupt(); // wake any sleeping survivor
+    }
+    for (Thread t : survivorThreads) {
       try {
-        t.join();
+        t.join(); // wait for each to fully terminate
       } catch (InterruptedException e) {
         Thread.currentThread().interrupt();
       }
