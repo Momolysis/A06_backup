@@ -63,7 +63,7 @@ public class Survivor implements ISurvivor {
   protected void defend() throws InterruptedException {
     defending = true;
     System.out.println(Thread.currentThread().getName() + " defending the base");
-    Thread.sleep(12000);
+    Thread.sleep(2000);
     defending = false;
   }
 
