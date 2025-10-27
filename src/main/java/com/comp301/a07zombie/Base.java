@@ -5,21 +5,16 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public class Base implements IBase {
 
-  // total supply count
   private int stock;
 
-  // lock for tool
   private final Lock toolLock = new ReentrantLock();
 
-  // attack flag
   private boolean underAttack;
 
   public Base() {
     stock = 0;
     underAttack = false;
   }
-
-
 
   // add supplies safely
   @Override
@@ -55,8 +50,6 @@ public class Base implements IBase {
       toolLock.unlock();
     }
   }
-
-
 
   // check if under attack
   public synchronized boolean isUnderAttack() {

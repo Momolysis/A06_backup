@@ -4,19 +4,13 @@ import java.util.Random;
 
 public class Survivor implements ISurvivor {
 
-  // link to base
   private final Base base;
 
-  // active flag
   private volatile boolean running;
 
-  // defense flag
   private boolean defending;
 
-  // random
   private final Random rng = new Random();
-
-
 
   public Survivor(Base base) {
     if (base == null) {
@@ -48,7 +42,7 @@ public class Survivor implements ISurvivor {
   protected void fortify() throws InterruptedException {
     System.out.println(Thread.currentThread().getName() + " fortifying the base");
     base.useTool("fortification");
-    Thread.sleep(12000);
+    Thread.sleep(2000);
   }
 
   // go outside
@@ -83,8 +77,6 @@ public class Survivor implements ISurvivor {
   public void stop() {
     running = false;
   }
-
-
 
   // main loop
   @Override
