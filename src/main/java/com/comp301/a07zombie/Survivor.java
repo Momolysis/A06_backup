@@ -72,11 +72,12 @@ public class Survivor implements ISurvivor {
     return defending;
   }
 
-  // stop loop
   @Override
   public void stop() {
     running = false;
+    Thread.currentThread().interrupt();
   }
+
 
   // main loop
   @Override

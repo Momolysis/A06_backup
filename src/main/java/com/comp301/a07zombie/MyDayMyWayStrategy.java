@@ -1,10 +1,9 @@
 package com.comp301.a07zombie;
-
 import java.util.Random;
 
 // custom attack plan
 public class MyDayMyWayStrategy implements IDayStrategy {
-  
+
   @Override
   public void execute(Base base, int milliseconds) throws InterruptedException {
     Random rng = new Random();
